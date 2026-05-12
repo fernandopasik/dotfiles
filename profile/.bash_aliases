@@ -3,6 +3,9 @@ alias la='ls -lahA'
 alias du1='du -h -d 1 | sort -h'
 alias dus='du -sh'
 alias restic-timers="systemctl list-timers 'restic*' --all --no-pager"
+alias pipu='[ -f requirements.txt ] && pip-upgrade --non-interactive requirements.txt'
+alias pipud='[ -f requirements-dev.txt ] && pip-upgrade --non-interactive requirements-dev.txt'
+alias pipup='pipu;pipud'
 
 repos() {
   { [ "$1" = "-s" ] && shift; } || [ $# -eq 0 ] && sep='' || sep='\n'
