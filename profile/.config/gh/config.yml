@@ -53,5 +53,22 @@ aliases:
           {{- end}}{{"   "}}{{timeago .updatedAt}}{{"\n"}}
         {{- end}}'
     done
+  security: |-
+    !gh repo list --no-archived --limit 1000 --json nameWithOwner --jq '.[].nameWithOwner' |
+      while IFS= read -r repo; do
+        gh api repos/$repo/dependabot/alerts \
+          -q '
+            .[] |
+            select(.state=="open") |
+            "\u001b[" +
+            "\({"critical":"31", "high":"31", "medium":"33", "low":"32" }[.security_advisory.severity|ascii_downcase])"+
+            "m" +
+            "\(.security_advisory.severity)\u001b[0m\t" +
+            "\(.dependency.package.ecosystem)\t" +
+            "\(.dependency.package.name)\t" +
+            "\u001b[34m\(.html_url)\u001b[0m\t" +
+            "\(.security_advisory.summary)"
+          ' || printf 'Skipped %s\n' "$repo" >&2
+      done
 http_unix_socket:
 browser:
