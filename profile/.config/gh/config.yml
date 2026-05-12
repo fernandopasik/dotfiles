@@ -28,12 +28,12 @@ aliases:
     -q '
       .[] |
       select(.state=="open") |
-      "\(.dependency.package.ecosystem)\t" +
-      "\(.dependency.package.name)\t" +
       "\u001b[" +
       "\({"critical":"31", "high":"31", "medium":"33", "low":"32" }[.security_advisory.severity|ascii_downcase])" +
       "m" +
       "\(.security_advisory.severity)\u001b[0m\t" +
+      "\(.dependency.package.ecosystem)\t" +
+      "\(.dependency.package.name)\t" +
       "\u001b[34m\(.html_url)\u001b[0m\t" +
       "\(.security_advisory.summary)"
     '
