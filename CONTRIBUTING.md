@@ -21,6 +21,5 @@ please submit a [new](https://github.com/fernandopasik/dotfiles/issues/new/choos
 
 - Shell scripts styles are checked with [shellcheck](https://www.shellcheck.net/).
 - [Prettier](https://prettier.io) will catch most styling issues that may exist in your code.
-- Git commit messages are checked with [commitlint](https://github.com/marionebl/commitlint) and
-  follow the
-  [conventional commits rules](https://github.com/marionebl/commitlint/tree/master/@commitlint/config-conventional#rules).
+- Git commit messages follow the
+  [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.
