@@ -1,4 +1,4 @@
-verify: format lint hooks
+verify: format-check lint hooks
 
 venv:
 	@python -m venv .venv
@@ -12,6 +12,11 @@ format:
 	yamlfmt .
 	mdformat .
 	stylua -a .
+
+format-check:
+	yamlfmt -lint .
+	mdformat --check .
+	stylua -a -c .
 
 lint:
 	yamllint .
