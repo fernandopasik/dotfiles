@@ -32,7 +32,7 @@ jobs:
       - name: Setup Python
         uses: fernandopasik/actions/setup-python@main
       - name: Check Format
-        run: make format
+        run: make format-check
 
   lint:
     name: Lint
