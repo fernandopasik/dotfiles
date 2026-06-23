@@ -27,10 +27,10 @@ repos:
         entry: mdformat
         language: system
         types: [markdown]
-      - id: pymarkdown
-        name: pymarkdown
+      - id: pymarkdownlnt
+        name: pymarkdownlnt
         args: [scan]
-        entry: pymarkdown
+        entry: pymarkdownlnt
         language: system
         types: [markdown]
       - id: shellcheck
