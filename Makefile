@@ -18,14 +18,14 @@ format-check:
 	mdformat --check .
 	stylua -a -c .
 
+hooks:
+	pre-commit run --all-files
+
 lint:
 	yamllint .
 	pymarkdownlnt scan -r --respect-gitignore .
 	shellcheck -x profile/.bash_aliases
 	sed 's/.*= "!\(.*\)"/\1/;t;s/.*//' profile/.gitconfig | sed 's/\\"/"/g' | shellcheck -s sh -e SC2119,SC2120 -
-
-hooks:
-	pre-commit run --all-files
 
 build:
 	stow .
