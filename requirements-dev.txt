@@ -1,3 +1,4 @@
+conventional-pre-commit==4.5.0
 git+https://github.com/johnnymorganz/stylua@v2.5.2
 google-yamlfmt==0.21.0
 mdformat==1.0.0
