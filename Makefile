@@ -22,7 +22,7 @@ format-check:
 	stylua -a -c .
 
 hooks:
-	pre-commit run --all-files
+	pre-commit run --all-files --show-diff-on-failure
 
 lint:
 	yamllint .
