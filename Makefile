@@ -5,6 +5,9 @@ venv:
 	@echo 'run `. .venv/bin/activate` to develop'
 
 install:
+ifeq ($(CI)$(VIRTUAL_ENV),)
+	$(error no virtual environment is active: run `make venv` and `. .venv/bin/activate` first)
+endif
 	pip install -r requirements-dev.txt
 	pre-commit install
 
