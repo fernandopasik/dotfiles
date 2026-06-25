@@ -16,12 +16,6 @@ repos:
         entry: conventional-pre-commit
         language: system
         stages: [commit-msg]
-      - id: yamllint
-        name: yamllint
-        args: [--strict]
-        entry: yamllint
-        language: system
-        types: [yaml]
       - id: mdformat
         name: mdformat
         entry: mdformat
@@ -49,5 +43,11 @@ repos:
       - id: yamlfmt
         name: yamlfmt
         entry: yamlfmt
+        language: system
+        types: [yaml]
+      - id: yamllint
+        name: yamllint
+        args: [--strict]
+        entry: yamllint
         language: system
         types: [yaml]
