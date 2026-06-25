@@ -1,7 +1,7 @@
 verify: format-check lint hooks
 
 venv:
-	@python -m venv .venv
+	@python3 -m venv .venv
 	@echo 'run `. .venv/bin/activate` to develop'
 
 install:
