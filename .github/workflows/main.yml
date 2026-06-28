@@ -23,6 +23,22 @@ jobs:
       - name: Setup Python
         uses: fernandopasik/actions/setup-python@main
 
+  check-hooks:
+    name: Check Hooks
+    runs-on: ubuntu-slim
+    needs: install
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: fernandopasik/actions/setup-python@main
+      - name: Check Hooks
+        run: make hooks
+        env:
+          SKIP: mdformat,pymarkdownlnt,yamlfmt,yamllint
+
   check-format:
     name: Check Format
     runs-on: ubuntu-slim
