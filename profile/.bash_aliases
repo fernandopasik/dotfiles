@@ -34,12 +34,13 @@ up() {
 }
 
 venv() {
-  d=$PWD
-  while [ "$d" != / ] && [ ! -f "$d/.venv/bin/activate" ]; do
-    d=${d%/*}
-    [ -n "$d" ] || d=/
+  _venv_d=$PWD
+  while [ "$_venv_d" != / ] && [ ! -f "$_venv_d/.venv/bin/activate" ]; do
+    _venv_d=${_venv_d%/*}
+    [ -n "$_venv_d" ] || _venv_d=/
   done
-  if [ -f "$d/.venv/bin/activate" ]; then . "$d/.venv/bin/activate"
+  if [ -f "$_venv_d/.venv/bin/activate" ]; then . "$_venv_d/.venv/bin/activate"
   elif [ -n "${VIRTUAL_ENV:-}" ] && command -v deactivate >/dev/null 2>&1; then deactivate
   fi
+  unset _venv_d
 }
