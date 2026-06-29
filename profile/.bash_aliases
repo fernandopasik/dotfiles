@@ -6,6 +6,7 @@ alias restic-timers="systemctl list-timers 'restic*' --all --no-pager"
 alias pipu='[ -f requirements.txt ] && pip-upgrade --non-interactive requirements.txt'
 alias pipud='[ -f requirements-dev.txt ] && pip-upgrade --non-interactive requirements-dev.txt'
 alias pipup='pipu;pipud'
+alias sudo='sudo '
 
 repos() {
   { [ "$1" = "-s" ] && shift; } || [ $# -eq 0 ] && sep='' || sep='\n'
