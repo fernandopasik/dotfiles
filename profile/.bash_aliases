@@ -30,7 +30,7 @@ up() {
     apt list --upgradable 2>/dev/null
     sudo apt upgrade -y
     sudo apt autoremove -y
-    sudo apt clean
+    sudo apt autoclean
   fi
 }
 
