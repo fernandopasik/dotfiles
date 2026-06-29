@@ -24,11 +24,7 @@ up() {
   if command -v brew > /dev/null 2>&1; then
     brew update -q && brew upgrade --greedy && brew cleanup
   elif command -v apt > /dev/null 2>&1; then
-    sudo apt update -qq
-    apt list --upgradable 2>/dev/null
-    sudo apt upgrade -y
-    sudo apt autoremove -y
-    sudo apt autoclean
+    sudo apt update -qq && sudo apt upgrade -y && sudo apt autoremove -y
   fi
 }
 
