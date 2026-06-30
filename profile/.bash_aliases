@@ -21,9 +21,9 @@ repos() {
 }
 
 up() {
-  if command -v brew > /dev/null 2>&1; then
+  if command -v brew > /dev/null; then
     brew update -q && brew upgrade --greedy && brew cleanup
-  elif command -v apt > /dev/null 2>&1; then
+  elif command -v apt > /dev/null; then
     sudo apt update -qq && sudo apt upgrade -y && sudo apt autoremove -y
   fi
 }
