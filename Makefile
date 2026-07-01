@@ -28,7 +28,7 @@ lint:
 	yamllint .
 	pymarkdownlnt scan -r --respect-gitignore .
 	shellcheck -x profile/.bash_aliases
-	sed 's/.*= "!\(.*\)"/\1/;t;s/.*//' profile/.gitconfig | sed 's/\\"/"/g' | shellcheck -s sh -e SC2119,SC2120 -
+	sed -e 's/.*= "!\(.*\)"/\1/' -e t -e 's/.*//' profile/.gitconfig | sed 's/\\"/"/g' | shellcheck -s sh -e SC2119,SC2120 -
 
 build:
 	stow .
