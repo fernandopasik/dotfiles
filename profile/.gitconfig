@@ -27,7 +27,7 @@ whitespace = space-before-tab,-indent-with-non-tab,trailing-space
 trustctime = false
 # Prevent showing files whose names contain non-ASCII symbols as unversioned.
 # http://michael-kuehnel.de/git/2014/11/21/git-mac-osx-and-german-umlaute.html
-precomposeunicode = false
+precomposeunicode =  true
 # Speed up commands involving untracked files such as `git status`.
 # https://git-scm.com/docs/git-update-index#_untracked_cache
 untrackedCache = true
