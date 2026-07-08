@@ -40,6 +40,10 @@ tool = nvimdiff
 # Detect copies as well as renames
 renames = copies
 
+[fetch]
+# Remove remote-tracking branches that no longer exist on the remote
+prune = true
+
 [help]
 # Automatically correct and execute mistyped commands
 autocorrect = 1
