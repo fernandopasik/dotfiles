@@ -32,9 +32,6 @@ precomposeunicode =  true
 # https://git-scm.com/docs/git-update-index#_untracked_cache
 untrackedCache = true
 
-[color]
-ui = auto
-
 [diff]
 tool = nvimdiff
 # Detect copies as well as renames
