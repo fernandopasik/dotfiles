@@ -124,9 +124,9 @@
         "./.claude/settings.local.json",
         "./.mcp.json",
         "/etc/claude-code/managed-settings.json",
+        "~/.claude",
         "~/.claude.json",
-        "~/.claude/credentials.json",
-        "~/.claude/settings.json"
+        "~/.config"
       ],
       "denyRead": [
         "~/.aws",
